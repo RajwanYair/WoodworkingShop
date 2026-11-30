@@ -173,7 +173,7 @@
     "*.css": "stylelint --fix"
   },
   "dependencies": {
-    "@react-pdf/renderer": "^4.9.0",
+    "@react-pdf/renderer": "^4.9.2",
     "comlink": "4.4.2",
     "i18next": "^26.5.11",
     "idb-keyval": "6.3.0",
