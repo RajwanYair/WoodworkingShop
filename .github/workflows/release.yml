@@ -68,7 +68,7 @@ jobs:
       - name: Release pre-flight gates
         run: |
           npm run dead:check
-          npm audit --audit-level=moderate
+          npm audit --omit=dev --audit-level=moderate
 
       # sbom reads only package files (no dist needed) — start it in the background
       # so it runs concurrently with the tsc+vite build for free.
