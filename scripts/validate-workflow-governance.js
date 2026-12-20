@@ -30,7 +30,7 @@ const workflowPolicies = [
       'name: Validate release tag',
       'name: Verify release identity',
       'ref: ${{ steps.version.outputs.version }}',
-      'uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2',
+      'uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2',
       'uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3',
       'sbom.json',
     ],
