@@ -171,7 +171,7 @@ function SubstitutionHints({ substitutions, lang, panels, onSwitch }: Substituti
         const suggestedMat = panels.find((m) => m.key === sub.suggestedKey);
         let suggestedName = sub.suggestedKey;
         try {
-          suggestedName = getMaterial(sub.suggestedKey).name[lang];
+          suggestedName = getMaterial(sub.suggestedKey).name[lang] || sub.suggestedKey;
         } catch {
           /* fall back to key */
         }
@@ -197,7 +197,9 @@ function SubstitutionHints({ substitutions, lang, panels, onSwitch }: Substituti
                 type="button"
                 onClick={() => onSwitch(sub.suggestedKey)}
                 className="font-medium underline hover:no-underline"
-                aria-label={t('substitution.switch', { name: suggestedName })}
+                aria-label={`${t('substitution.switchShort')}: ${t('substitution.switch', {
+                  name: suggestedName,
+                })}`}
               >
                 {t('substitution.switchShort')}
               </button>
