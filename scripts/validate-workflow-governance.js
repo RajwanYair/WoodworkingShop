@@ -26,7 +26,7 @@ const workflowPolicies = [
       'name: Release',
       'npm run check',
       'npm run dead:check',
-      'npm audit --audit-level=moderate',
+      'npm audit --omit=dev --audit-level=moderate',
       'name: Validate release tag',
       'name: Verify release identity',
       'ref: ${{ steps.version.outputs.version }}',
