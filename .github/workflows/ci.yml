@@ -42,7 +42,7 @@ jobs:
       - run: npm test && npm run test:coverage
       # Coverage upload is best-effort; CI should not fail if Codecov is unavailable (network, quota, etc.)
       # Test execution itself is blocking (npm test must pass before reaching this step)
-      - uses: codecov/codecov-action@0fb7174895f61a3b6b78fc075e0cd60383518dac # v5
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with: { files: /tmp/WoodworkingShop/coverage/lcov.info, flags: unit, fail_ci_if_error: false }
       - run: npm run bench:check && npm run build && npm run bundle:check && npm run bundle:critical
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

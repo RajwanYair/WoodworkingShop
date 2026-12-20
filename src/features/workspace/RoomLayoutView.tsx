@@ -97,7 +97,9 @@ function FloorPlan({ layout, updateCabinetPosition }: FloorPlanProps) {
       offsetY: cabinet.y - (point.y - offsetY) / scale,
       step: event.pointerType === 'pen' ? 1 : 10,
     };
-    event.currentTarget.setPointerCapture?.(event.pointerId);
+    if (event.nativeEvent.isTrusted) {
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+    }
   };
 
   const handlePointerMove = (event: PointerEvent<SVGSVGElement>) => {

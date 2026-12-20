@@ -4,6 +4,9 @@ test.setTimeout(60_000);
 
 async function showOptimizer(page: import('@playwright/test').Page) {
   await page.keyboard.press('Alt+3');
+  await expect(page.getByRole('status').filter({ hasText: 'Optimization complete' })).toBeAttached({
+    timeout: 30_000,
+  });
   const wrapper = page.locator('[data-testid="virtual-sheet-wrapper"]').first();
   await expect(wrapper).toBeVisible({ timeout: 30_000 });
   await wrapper.scrollIntoViewIfNeeded();
