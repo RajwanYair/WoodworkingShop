@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The current dependency lockfile emits 2,998.4 KB JavaScript, 3,236.5 KB total output, and a 1,223.1 KB PDF renderer chunk. Raw bundle caps now retain 11.6 KB, 13.5 KB, and 11.9 KB headroom respectively; critical-route, CSS, and default per-file budgets remain unchanged.
 - Release verification repairs Windows PowerShell task detection, removes an unused drawing type export, and moves the mutation workflow's runner-dependent environment value to step scope. Mutation targets and cache keys follow the engine-directory move, with regression tests for valid context placement and target existence.
 - Publishing now requires dead-code and dependency-audit gates, validates the requested version, checks out that exact tag, and verifies package/tag identity. The six high-severity transitive `braces` findings still block publication; no release or signature is claimed.
 - Sprint 424 completes the Knip ownership pass: unsupported wrapper files and duplicate analytics/diff helpers are retired, internal helpers stay private, and supported engine/platform API contracts have a focused compile-time/runtime test. `npm run dead:check` now reports zero findings.
