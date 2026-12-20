@@ -312,9 +312,9 @@ test('theme, units, and all supported locales update visibly', async ({ appPage:
 
   const widthInput = page.getByRole('spinbutton', { name: 'Width' });
   const metricWidth = Number(await widthInput.inputValue());
-  await page.getByRole('button', { name: 'Switch to imperial' }).click();
+  await page.getByRole('button', { name: 'mm: Toggle measurement units' }).click();
   await expect(widthInput).toHaveValue((metricWidth / 25.4).toFixed(2));
-  await page.getByRole('button', { name: 'Switch to metric' }).click();
+  await page.getByRole('button', { name: 'in: Toggle measurement units' }).click();
   await expect(widthInput).toHaveValue(String(metricWidth));
 
   await expect(page.getByRole('combobox', { name: 'Language' })).toBeVisible();
