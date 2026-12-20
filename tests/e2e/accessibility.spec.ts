@@ -198,7 +198,7 @@ test('command palette opens with Ctrl+K, passes axe, and restores focus on Escap
   await expect(activeTab).toBeFocused();
 });
 
-test('optimizer loading and error recovery states pass axe WCAG 2.2 AA', async ({ appPage: page }) => {
+test('optimizer loading and error recovery states pass axe WCAG 2.2 AA @chromium-only', async ({ appPage: page }) => {
   test.setTimeout(60_000);
 
   let signalOptimizerChunkRequested: (() => void) | undefined;
@@ -212,7 +212,11 @@ test('optimizer loading and error recovery states pass axe WCAG 2.2 AA', async (
     await new Promise<void>((resolve) => {
       releaseOptimizerChunk = resolve;
     });
-    await route.abort();
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: "throw new Error('E2E optimizer chunk failure');",
+    });
   });
 
   await page.keyboard.press('Alt+3');

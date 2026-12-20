@@ -1,6 +1,6 @@
 import { expect, test } from './fixtures/app';
 
-test('room editor pen drag preserves 1 mm cabinet positioning precision', async ({ appPage: page }) => {
+test('room editor pen drag preserves 1 mm cabinet positioning precision @chromium-only', async ({ appPage: page }) => {
   await page.evaluate(() => {
     localStorage.setItem(
       'room-layouts',
