@@ -20,14 +20,6 @@ function getMajor(versionRange) {
   return Number.parseInt(match[1], 10);
 }
 
-function getMajorMinor(versionRange) {
-  const match = versionRange.match(/(\d+)\.(\d+)/);
-  if (!match) {
-    throw new Error(`Unable to parse major.minor version from: ${versionRange}`);
-  }
-  return `${match[1]}.${match[2]}`;
-}
-
 function assertIncludes(text, token, targetName, errors) {
   if (!text.includes(token)) {
     errors.push(`${targetName} is missing token: ${token}`);
@@ -52,7 +44,7 @@ function main() {
   const tsMajor = getMajor(packageJson.devDependencies['@typescript/native']);
   const viteMajor = getMajor(packageJson.devDependencies.vite);
   const vitestMajor = getMajor(packageJson.devDependencies.vitest);
-  const playwrightMajorMinor = getMajorMinor(packageJson.devDependencies['@playwright/test']);
+  const playwrightMajor = getMajor(packageJson.devDependencies['@playwright/test']);
   const i18nextMajor = getMajor(packageJson.dependencies.i18next);
   const zustandMajor = getMajor(packageJson.dependencies.zustand);
   const tailwindMajor = getMajor(packageJson.devDependencies.tailwindcss);
@@ -86,7 +78,7 @@ function main() {
     `TypeScript ${tsMajor}`,
     `Vite ${viteMajor}`,
     `Vitest ${vitestMajor}`,
-    `Playwright ${playwrightMajorMinor}`,
+    `Playwright ${playwrightMajor}`,
     `i18next ${i18nextMajor}`,
     `Zustand ${zustandMajor}`,
     `Tailwind CSS v${tailwindMajor}`,
