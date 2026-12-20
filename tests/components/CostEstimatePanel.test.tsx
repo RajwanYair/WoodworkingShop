@@ -7,6 +7,8 @@ import { DEFAULT_CONFIG, getMaterial } from '../../src/engine/materials/material
 import { useCabinetStore } from '../../src/store/cabinet-store';
 
 const material = getMaterial('mdf-3');
+const isMaterialPriceButton = (name: string) =>
+  name.startsWith(`Click to override price per sheet: ${material.name.en}, ₪`);
 const fixtureCost: CostBreakdown = {
   sheetCosts: [
     {
@@ -253,7 +255,7 @@ describe('CostEstimatePanel', () => {
     const user = userEvent.setup();
     render(<CostEstimatePanel />);
 
-    await user.click(screen.getByRole('button', { name: `Click to override price per sheet: ${material.name.en}` }));
+    await user.click(screen.getByRole('button', { name: isMaterialPriceButton }));
     const input = screen.getByRole('spinbutton', { name: `Price per sheet for ${material.name.en}` });
     await user.clear(input);
     await user.type(input, '175');
@@ -267,7 +269,7 @@ describe('CostEstimatePanel', () => {
     useCabinetStore.setState({ materialPriceOverrides: { [material.key]: 175 } });
     render(<CostEstimatePanel />);
 
-    await user.click(screen.getByRole('button', { name: `Click to override price per sheet: ${material.name.en}` }));
+    await user.click(screen.getByRole('button', { name: isMaterialPriceButton }));
     const input = screen.getByRole('spinbutton', { name: `Price per sheet for ${material.name.en}` });
     await user.clear(input);
     await user.type(input, '0');
@@ -281,7 +283,7 @@ describe('CostEstimatePanel', () => {
     useCabinetStore.setState({ materialPriceOverrides: { [material.key]: 175 } });
     render(<CostEstimatePanel />);
 
-    await user.click(screen.getByRole('button', { name: `Click to override price per sheet: ${material.name.en}` }));
+    await user.click(screen.getByRole('button', { name: isMaterialPriceButton }));
     const input = screen.getByRole('spinbutton', { name: `Price per sheet for ${material.name.en}` });
     await user.clear(input);
     await user.type(input, '-1');
@@ -294,16 +296,14 @@ describe('CostEstimatePanel', () => {
     const user = userEvent.setup();
     render(<CostEstimatePanel />);
 
-    await user.click(screen.getByRole('button', { name: `Click to override price per sheet: ${material.name.en}` }));
+    await user.click(screen.getByRole('button', { name: isMaterialPriceButton }));
     const input = screen.getByRole('spinbutton', { name: `Price per sheet for ${material.name.en}` });
     await user.clear(input);
     await user.type(input, '175');
     await user.keyboard('{Escape}');
 
     expect(useCabinetStore.getState().materialPriceOverrides).not.toHaveProperty(material.key);
-    expect(
-      screen.getByRole('button', { name: `Click to override price per sheet: ${material.name.en}` }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: isMaterialPriceButton })).toBeInTheDocument();
   });
 
   it('resets an existing material sheet-price override', async () => {
@@ -311,7 +311,7 @@ describe('CostEstimatePanel', () => {
     useCabinetStore.setState({ materialPriceOverrides: { [material.key]: 175 } });
     render(<CostEstimatePanel />);
 
-    await user.click(screen.getByRole('button', { name: `Click to override price per sheet: ${material.name.en}` }));
+    await user.click(screen.getByRole('button', { name: isMaterialPriceButton }));
     await user.click(screen.getByRole('button', { name: 'Reset to default price' }));
 
     expect(useCabinetStore.getState().materialPriceOverrides).not.toHaveProperty(material.key);

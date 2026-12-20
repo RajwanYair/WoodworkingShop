@@ -40,8 +40,8 @@ const workflowPolicies = [
     path: '.github/workflows/codeql.yml',
     requiredTokens: [
       'name: CodeQL Security Analysis',
-      'uses: github/codeql-action/init@9f759ee644a3e7c15c1390abf49868036c00067b # v3',
-      'uses: github/codeql-action/analyze@9f759ee644a3e7c15c1390abf49868036c00067b # v3',
+      'uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7',
+      'uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7',
       'schedule:',
     ],
   },
