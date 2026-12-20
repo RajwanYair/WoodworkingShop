@@ -1,6 +1,6 @@
 # WoodworkingShop - Agent Context
 
-> **v5.36.0**; React 19; TypeScript 7.0; Vite 8; Vitest 5; Playwright 1.64; i18next 26; Zustand 5; Tailwind CSS v4; Node >= 24.
+> **v5.36.0**; React 19; TypeScript 7.0; Vite 8; Vitest 5; Playwright 1; i18next 26; Zustand 5; Tailwind CSS v4; Node >= 24.
 
 ## Release Status
 

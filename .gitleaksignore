@@ -38,3 +38,13 @@ d8321f4f7d4890c3d49d9e75f97fb32a4cd1d287:src/engine/validation.ts:generic-api-ke
 1791a40405f09070f15e54149beb342be1a05f4a:.agents/skills/playwright-skill/core/third-party-integrations.md:generic-api-key:489
 1791a40405f09070f15e54149beb342be1a05f4a:.agents/skills/playwright-skill/core/third-party-integrations.md:generic-api-key:490
 1791a40405f09070f15e54149beb342be1a05f4a:.agents/skills/playwright-skill/core/configuration.md:generic-api-key:531
+
+# Deleted agent reference examples — verified placeholder credentials and fixtures.
+8857e427422867cde2d1f20274e2eb737ddafdba:.agents/skills/cloudflare/references/argo-smart-routing/README.md:curl-auth-header:13
+8857e427422867cde2d1f20274e2eb737ddafdba:.agents/skills/cloudflare/references/bindings/patterns.md:generic-api-key:82
+8857e427422867cde2d1f20274e2eb737ddafdba:.agents/skills/cloudflare/references/bindings/patterns.md:generic-api-key:182
+8857e427422867cde2d1f20274e2eb737ddafdba:.agents/skills/cloudflare/references/argo-smart-routing/api.md:curl-auth-header:27
+8857e427422867cde2d1f20274e2eb737ddafdba:.agents/skills/cloudflare/references/argo-smart-routing/api.md:curl-auth-header:84
+8857e427422867cde2d1f20274e2eb737ddafdba:.agents/skills/workers-best-practices/references/rules.md:generic-api-key:82
+521cb133f9a627c0af3dbf4bf3cb4910daa1d742:.agents/skills/geofeed-tuner/SKILL.md:generic-api-key:564
+521cb133f9a627c0af3dbf4bf3cb4910daa1d742:.agents/skills/geofeed-tuner/SKILL.md:generic-api-key:565
