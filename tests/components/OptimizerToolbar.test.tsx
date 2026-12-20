@@ -131,7 +131,7 @@ describe('OptimizerToolbar', () => {
     render(<OptimizerToolbar {...props} />);
 
     await user.click(screen.getByRole('button', { name: 'DXF' }));
-    await user.click(screen.getByRole('button', { name: i18n.t('optimizer.exportBom') }));
+    await user.click(screen.getByRole('button', { name: `BOM: ${i18n.t('optimizer.exportBom')}` }));
 
     expect(props.handleDxfExportWorker).toHaveBeenCalledOnce();
     expect(props.handleBomExportWorker).toHaveBeenCalledOnce();
@@ -143,6 +143,6 @@ describe('OptimizerToolbar', () => {
     const dxfButton = screen.getByRole('button', { name: 'DXF' });
     expect(dxfButton).toBeDisabled();
     expect(dxfButton).toHaveAttribute('aria-busy', 'true');
-    expect(screen.getByRole('button', { name: i18n.t('optimizer.exportBom') })).toBeDisabled();
+    expect(screen.getByRole('button', { name: `…: ${i18n.t('optimizer.exportBom')}` })).toBeDisabled();
   });
 });
