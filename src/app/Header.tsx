@@ -317,7 +317,7 @@ export function Header() {
           onClick={() => runCommand('units.toggle')}
           className={`${ICON_BUTTON} text-xs font-semibold`}
           title={commandTitle('units.toggle')}
-          aria-label={units === 'metric' ? 'Switch to imperial' : 'Switch to metric'}
+          aria-label={`${units === 'metric' ? 'mm' : 'in'}: ${commandLabel('units.toggle')}`}
         >
           {units === 'metric' ? 'mm' : 'in'}
         </button>

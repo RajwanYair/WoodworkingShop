@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CI now uses Codecov 7.1.1's Node 24 helper. Unit and cost controls include their visible text in accessible names, room-plan dragging captures only trusted pointer input to avoid Firefox crashes, and part-label E2E setup waits for optimization completion.
 - The current dependency lockfile emits 2,998.4 KB JavaScript, 3,236.5 KB total output, and a 1,223.1 KB PDF renderer chunk. Raw bundle caps now retain 11.6 KB, 13.5 KB, and 11.9 KB headroom respectively; critical-route, CSS, and default per-file budgets remain unchanged.
 - Release verification repairs Windows PowerShell task detection, removes an unused drawing type export, and moves the mutation workflow's runner-dependent environment value to step scope. Mutation targets and cache keys follow the engine-directory move, with regression tests for valid context placement and target existence.
 - Publishing now requires dead-code and production dependency-audit gates, validates the requested version, checks out that exact tag, and verifies package/tag identity. The shipped dependency graph has zero audit findings at the moderate threshold; development-tool findings remain visible to repository dependency review without blocking a runtime release.

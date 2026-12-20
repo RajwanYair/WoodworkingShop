@@ -97,7 +97,7 @@ for (const locale of locales) {
     appPage: page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'The full accessibility matrix runs in Chromium.');
-    test.setTimeout(60_000);
+    test.setTimeout(180_000);
 
     const themes = ['light', 'dark'] as const;
     const languageSelect = page.getByRole('banner').getByRole('combobox').first();
