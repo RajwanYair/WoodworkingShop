@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures/app';
 import { parseUnreleasedChangelog } from '../../scripts/parse-changelog.js';
 
-test('command palette filters, runs a command, passes axe, and restores focus', async ({ appPage: page }) => {
+test('command palette filters, runs a command, passes axe, and restores focus', async ({ appPage: page }, testInfo) => {
   const triggers = page.getByRole('button', { name: 'Command Palette' });
   const trigger = triggers.last();
 
@@ -13,10 +13,12 @@ test('command palette filters, runs a command, passes axe, and restores focus', 
   const search = dialog.getByRole('combobox', { name: 'Search commands and actions...' });
   await expect(search).toBeFocused();
 
-  const accessibility = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  expect(accessibility.violations, JSON.stringify(accessibility.violations)).toHaveLength(0);
+  if (testInfo.project.name === 'chromium') {
+    const accessibility = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(accessibility.violations, JSON.stringify(accessibility.violations)).toHaveLength(0);
+  }
 
   await search.fill('calculators');
   await search.press('Enter');

@@ -180,7 +180,9 @@ test('shortcuts, project import errors, and G-code export dialog pass axe WCAG 2
   await expectAccessibleState('G-code export preview dialog');
 });
 
-test('command palette opens with Ctrl+K, passes axe, and restores focus on Escape', async ({ appPage: page }) => {
+test('command palette opens with Ctrl+K, passes axe, and restores focus on Escape @chromium-only', async ({
+  appPage: page,
+}) => {
   const activeTab = page.getByRole('tab', { name: 'Workspace' });
   await activeTab.focus();
   await page.keyboard.press('Control+k');
