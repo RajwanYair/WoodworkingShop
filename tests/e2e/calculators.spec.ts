@@ -272,10 +272,11 @@ test('glue quantity and type reconcile volume and cure schedule with the engine'
   const polyurethane = calculateGlueCoverage({ surfaceAreaMm2: 50000, jointCount: 2, glueType: 'polyurethane' });
   const calculator = await openCalculator(page, 'Wood Glue Coverage Calculator');
   const glueTypeControl = calculator.getByRole('combobox', { name: /glue type/i });
-  const availableGlueTypes = await glueTypeControl
-    .locator('option')
-    .evaluateAll((options) => options.map((option) => option.getAttribute('value')));
-  expect(availableGlueTypes).toEqual(['pva', 'polyurethane', 'epoxy', 'hide', 'ca']);
+  const glueTypeOptions = ['pva', 'polyurethane', 'epoxy', 'hide', 'ca'] as const;
+  await expect(glueTypeControl.locator('option')).toHaveCount(glueTypeOptions.length);
+  for (const [index, glueType] of glueTypeOptions.entries()) {
+    await expect(glueTypeControl.locator('option').nth(index)).toHaveAttribute('value', glueType);
+  }
   await expect(calculator).toContainText(`${initial.netVolumeMl} mL`);
 
   await calculator.getByRole('spinbutton', { name: /number of joints/i }).fill('2');

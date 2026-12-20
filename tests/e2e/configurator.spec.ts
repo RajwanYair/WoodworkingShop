@@ -185,7 +185,9 @@ test('Configure dimension sliders and toe-kick presets match inventory and updat
   expect(testedPresetCount).toBe(4);
 });
 
-test('dimension slider uses 1 mm steps for pen and restores 10 mm steps for mouse', async ({ appPage: page }) => {
+test('dimension slider uses 1 mm steps for pen and restores 10 mm steps for mouse @chromium-only', async ({
+  appPage: page,
+}) => {
   await page.getByRole('tab', { name: 'Configure', exact: true }).click();
 
   const widthSlider = page.getByRole('slider', { name: 'Width (mm)', exact: true });
