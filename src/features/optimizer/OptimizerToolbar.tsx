@@ -232,7 +232,7 @@ export function OptimizerToolbar({
             disabled={bomExporting}
             className="border-wood-300 dark:border-wood-600 text-wood-600 dark:text-wood-300 hover:bg-wood-100 dark:hover:bg-wood-800 flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-wait disabled:opacity-50"
             title={t('optimizer.exportBom')}
-            aria-label={t('optimizer.exportBom')}
+            aria-label={`${bomExporting ? '…' : 'BOM'}: ${t('optimizer.exportBom')}`}
           >
             <IconList size={14} /> {bomExporting ? '…' : 'BOM'}
           </button>
@@ -248,7 +248,7 @@ export function OptimizerToolbar({
             }}
             className="border-wood-300 dark:border-wood-600 text-wood-600 dark:text-wood-300 hover:bg-wood-100 dark:hover:bg-wood-800 flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors"
             title={t('optimizer.exportHardware')}
-            aria-label={t('optimizer.exportHardware')}
+            aria-label={`HW: ${t('optimizer.exportHardware')}`}
           >
             <IconWrench size={14} /> HW
           </button>
@@ -296,7 +296,7 @@ export function OptimizerToolbar({
             onClick={printBrowserDocument}
             className="border-wood-300 dark:border-wood-600 text-wood-600 dark:text-wood-300 hover:bg-wood-100 dark:hover:bg-wood-800 flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors"
             title={t('optimizer.printSheets')}
-            aria-label={t('optimizer.printSheets')}
+            aria-label={`${t('optimizer.print')}: ${t('optimizer.printSheets')}`}
           >
             <IconPrint size={14} /> {t('optimizer.print')}
           </button>
@@ -305,7 +305,7 @@ export function OptimizerToolbar({
             onClick={() => setShowBulkReplace(true)}
             className="border-wood-300 dark:border-wood-600 text-wood-600 dark:text-wood-300 hover:bg-wood-100 dark:hover:bg-wood-800 flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors"
             title={t('bulkReplace.title', 'Bulk Material Replace')}
-            aria-label={t('bulkReplace.title', 'Bulk Material Replace')}
+            aria-label={`${t('bulkReplace.short', 'Replace')}: ${t('bulkReplace.title', 'Bulk Material Replace')}`}
           >
             <IconSwap size={14} /> {t('bulkReplace.short', 'Replace')}
           </button>
