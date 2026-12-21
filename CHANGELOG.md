@@ -28,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guided onboarding, release notes, marketplace recovery, and direct setup routes for part labels and cut lists.
 - A project home with recent-project search, generated previews, duplicate/delete with undo, and an explicit portable backup export alongside browser storage usage. Added a four-view shop drawing preview with metric and fractional-inch overall and chained dimensions, cut-list-ID isometric callouts, PDF shop drawings, SVG downloads, and a 100 mm PDF calibration ruler.
 
+### Fixed
+
+- The What's New panel falls back to the latest published release when the Unreleased changelog section is empty, so release preparation preserves visible release notes.
+
 ### Changed
 
 - Release publishing now runs only on the Monday 06:00 UTC schedule or explicit developer dispatch. Scheduled runs select the newest existing semantic version tag; tag pushes no longer trigger publication.
