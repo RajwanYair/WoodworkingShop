@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Release publishing now runs only on the Monday 06:00 UTC schedule or explicit developer dispatch. Scheduled runs select the newest existing semantic version tag; tag pushes no longer trigger publication.
 - Workflow actions now run on current Node 24-capable releases: Codecov 7.1.1, CodeQL 4.39.7, configure-pages 6.0.0, github-script 9.0.0, and build-provenance 4.2.2.
 - CI now uses Codecov 7.1.1's Node 24 helper. Unit and cost controls include their visible text in accessible names, room-plan dragging captures only trusted pointer input to avoid Firefox crashes, and part-label E2E setup waits for optimization completion.
 - The current dependency lockfile emits 2,998.4 KB JavaScript, 3,236.5 KB total output, and a 1,223.1 KB PDF renderer chunk. Raw bundle caps now retain 11.6 KB, 13.5 KB, and 11.9 KB headroom respectively; critical-route, CSS, and default per-file budgets remain unchanged.
