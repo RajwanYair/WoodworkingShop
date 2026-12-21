@@ -1,19 +1,19 @@
 # Roadmap
 
-> Last updated: 2026-10-15 (v5.36.0 release)
-> Current release: v5.36.0
-> Next release target: v5.37.0 (Phase 82 — Architecture Refactor)
-> Program horizon: Phases 63–85 · Sprints 300–451 · v5.36.0 → v6.0.0 (execution order: §7.2 release train)
+> Last updated: 2026-12-21 (v5.37.0 release)
+> Current release: v5.37.0
+> Next release target: v5.38.0 (Phase 83 — Versioned data and durable offline)
+> Program horizon: Phases 63–85 · Sprints 300–451 · v5.37.0 → v6.0.0 (execution order: §7.2 release train)
 > Strategy: best-in-class, local-first, production-grade woodworking planning platform — **refactor the foundation first, then lead on workflow depth**
 
-## Current Status (2026-10-15)
+## Current Status (2026-12-21)
 
 The measurements in the 2026-10-04 overview below are a dated historical baseline; the live status is summarized here.
 
-- **Release:** v5.36.0 was published on 2026-10-13 after its tag-triggered release workflow passed. Next: v5.37.0, Phase 82.
-- **v5.37.0 preflight:** quality, dead-code, bundle and production dependency checks pass. The full `npm audit --audit-level=moderate` remains blocked by GHSA-vfj7-8cjw-p6xm in dev-only `braces@3.0.3`, reached through Stylelint and markdownlint; npm reports no patched release. Do not tag until a patched upstream version or reviewed replacement is available.
-- **Main:** `b04ca107`; GitHub CI, Scorecard, and the v5.36.0 release workflow passed. The separate Stryker mutation workflow remains a known failure.
-- **Verification:** `npm run ci` passes with 5,195 Vitest tests, all bundle budgets, and 16 benchmark budgets. The full Stryker initial test run still exceeds its timeout; the focused Vitest adapter probe reports zero completed mutants.
+- **Release:** v5.37.0 publishes the architecture-refactor program and hardened release workflow. It runs weekly on Monday 06:00 UTC or on explicit developer dispatch; tag pushes no longer publish automatically.
+- **v5.37.0 preflight:** quality, 5,371 unit tests, dead-code, bundle, production dependency-audit, Secret Scan, CodeQL, Lighthouse, and release checks pass.
+- **Main:** release metadata is aligned to v5.37.0, and the full GitHub CI and manual release workflows pass.
+- **Verification:** `npm run check` passes with 5,371 Vitest tests; all release bundle budgets and 16 benchmark budgets pass. The full Stryker initial test run still exceeds its timeout; the focused Vitest adapter probe reports zero completed mutants.
 - **Localization:** `npm run i18n:completeness` reports 2,167 keys, no missing/extra/empty values or placeholder mismatches, and EN-identical rates of HE 1.02%, AR 1.20%, DE 1.38%, ES 1.34%, FR 1.66%.
 - **Phase 81:** S420's build/typecheck compiler switch is implemented. S421's Chromium project, ARIA snapshots, and runtime/flake measurements remain in open PRs #236, #238 and #244. S422 uses Playwright 1.64; blocking snapshots, E2E sharding, and temp-only Lighthouse output remain.
 - **Phase 83:** S435 T1 and T2 are complete. T3 is in progress: the build-generated changelog panel and actionable saved-project empty states are implemented; other panel empty states and timed first-run acceptance remain.
@@ -46,8 +46,8 @@ flowchart LR
     direction TB
     r534["v5.34.0 ✅<br/>63 + 64 Verification"] --> r535["v5.35.0 ✅<br/>73 Coherence + app shell"]
     r535 --> r536["v5.36.0 ✅<br/>81 Toolchain"]
-    r536 --> r537["v5.37.0 ▶ NEXT<br/>82 Architecture refactor"]
-    r537 --> r538["v5.38.0<br/>65 Versioned data"]
+    r536 --> r537["v5.37.0 ✅<br/>82 Architecture refactor"]
+    r537 --> r538["v5.38.0 ▶ NEXT<br/>65 Versioned data"]
   end
   subgraph delight["② Experience"]
     direction TB
@@ -672,8 +672,8 @@ Phase numbers are stable identifiers; this table is the execution order. Phases 
 | 1     | v5.34.0 | 63 Trustworthy test foundation + 64 Real user journeys        | P0       | 300–318                                            | RELEASED                 |
 | 2     | v5.35.0 | 73 Product coherence and modern app shell (+ S313, S315)      | P0       | 371–378, 313, 315                                  | RELEASED                 |
 | 3     | v5.36.0 | 81 Toolchain modernisation                                    | P1       | 420–425                                            | RELEASED                 |
-| 4     | v5.37.0 | 82 Architecture refactor                                      | P0       | 426–434                                            | NEXT                     |
-| 5     | v5.38.0 | 65 Versioned data, import safety, durable offline             | P0       | 319–326                                            | PLANNED (was v5.36.0)    |
+| 4     | v5.37.0 | 82 Architecture refactor                                      | P0       | 426–434                                            | RELEASED                 |
+| 5     | v5.38.0 | 65 Versioned data, import safety, durable offline             | P0       | 319–326                                            | NEXT (was v5.36.0)       |
 | 6     | v5.39.0 | 83 Experience and delight                                     | P1       | 435–441                                            | PLANNED (new 2026-10-04) |
 | 7     | v5.40.0 | 84 Documentation, visual storytelling and community           | P1       | 442–447                                            | PLANNED (new 2026-10-04) |
 | 8     | v5.41.0 | 66 Cut-list and optimizer leadership                          | P0/P1    | 327–335                                            | PLANNED (was v5.37.0)    |

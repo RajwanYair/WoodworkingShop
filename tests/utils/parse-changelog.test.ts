@@ -22,8 +22,26 @@ describe('parseUnreleasedChangelog', () => {
     ]);
   });
 
+  it('falls back to the latest release when unreleased is empty', () => {
+    const markdown = [
+      '# Changelog',
+      '## [Unreleased]',
+      '### Added',
+      '## [5.37.0] — 2026-12-21',
+      '### Changed',
+      '- Published the architecture refactor.',
+      '## [5.36.0] — 2026-10-13',
+      '### Added',
+      '- Older release entry.',
+    ].join('\n');
+
+    expect(parseUnreleasedChangelog(markdown)).toEqual([
+      { category: 'Changed', summary: 'Published the architecture refactor.' },
+    ]);
+  });
+
   it.each(['# Changelog', '## [Unreleased]\n- Uncategorised entry'])(
-    'returns no entries when no categorized unreleased content exists',
+    'returns no entries when no categorized changelog content exists',
     (markdown) => {
       expect(parseUnreleasedChangelog(markdown)).toEqual([]);
     },

@@ -1,6 +1,6 @@
 # WoodworkingShop — User Guide
 
-> Version 5.36 · React 19 + TypeScript 7 · Progressive Web App
+> Version 5.37 · React 19 + TypeScript 7 · Progressive Web App
 
 ---
 
