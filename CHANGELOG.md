@@ -13,6 +13,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+### Fixed
+
+### Performance
+
+### Chore
+
+## [5.37.0] — 2026-12-21
+
+### Added
+
 - Guided onboarding, release notes, marketplace recovery, and direct setup routes for part labels and cut lists.
 - A project home with recent-project search, generated previews, duplicate/delete with undo, and an explicit portable backup export alongside browser storage usage. Added a four-view shop drawing preview with metric and fractional-inch overall and chained dimensions, cut-list-ID isometric callouts, PDF shop drawings, SVG downloads, and a 100 mm PDF calibration ruler.
 

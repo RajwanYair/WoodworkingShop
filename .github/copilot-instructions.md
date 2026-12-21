@@ -1,6 +1,6 @@
 # WoodworkingShop — GitHub Copilot Instructions
 
-> **Current release: v5.36.0**; next: v5.37.0 (Phase 82). Active sprint/status: [AGENTS.md](../AGENTS.md); archived work: [docs/SPRINT-HISTORY.md](../docs/SPRINT-HISTORY.md). Sprint 430 owns `src/app/` and `src/features/`; do not recreate `src/components/`.
+> **Current release: v5.37.0**; next: v5.38.0 (Phase 83). Active sprint/status: [AGENTS.md](../AGENTS.md); archived work: [docs/SPRINT-HISTORY.md](../docs/SPRINT-HISTORY.md). Sprint 430 owns `src/app/` and `src/features/`; do not recreate `src/components/`.
 
 ## Stack
 
