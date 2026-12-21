@@ -24,6 +24,9 @@ const workflowPolicies = [
     path: '.github/workflows/release.yml',
     requiredTokens: [
       'name: Release',
+      "cron: '0 6 * * 1'",
+      'workflow_dispatch:',
+      'git tag --list',
       'npm run check',
       'npm run dead:check',
       'npm audit --omit=dev --audit-level=moderate',
